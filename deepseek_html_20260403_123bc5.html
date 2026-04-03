@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>KOFORIDUA TECH | Premier School Management System</title>
+  <!-- Google Fonts + Font Awesome 6 + Chart.js -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(145deg, #0a0c10 0%, #0f1117 100%);
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    /* Animated Background Glow */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.08), transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Floating Particles */
+    .particle {
+      position: fixed;
+      background: rgba(212, 175, 55, 0.4);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: floatParticle 15s infinite linear;
+      z-index: 0;
+    }
+    @keyframes floatParticle {
+      0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-20vh) translateX(50px) rotate(360deg); opacity: 0; }
+    }
+
+    /* Main Container - Premium Glassmorphism */
+    .dashboard-container {
+      max-width: 1600px;
+      margin: 0 auto;
+      background: rgba(15, 20, 30, 0.75);
+      backdrop-filter: blur(16px);
+      border-radius: 2rem;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(212, 175, 55, 0.2);
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    /* Header - Luxurious */
+    .dashboard-header {
+      background: linear-gradient(135deg, rgba(10, 15, 25, 0.95), rgba(5, 8, 15, 0.95));
+      padding: 1.5rem 2rem;
+      border-bottom: 2px solid #d4af37;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .header-title h1 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff, #d4af37);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .header-title h1 i {
+      color: #d4af37;
+      margin-right: 8px;
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+      color: #d4af37;
+    }
+    .header-title p {
+      font-size: 0.8rem;
+      color: #a0a0b0;
+      margin-top: 4px;
+    }
+    .theme-selector {
+      display: flex;
+      gap: 0.8rem;
+      background: rgba(255,255,255,0.05);
+      padding: 0.5rem 1rem;
+      border-radius: 60px;
+      backdrop-filter: blur(8px);
+    }
+    .theme-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid rgba(255,255,255,0.3);
+      transition: all 0.3s;
+    }
+    .theme-btn:hover { transform: scale(1.15); border-color: #d4af37; }
+    .theme-navy-btn { background: linear-gradient(135deg, #0a2540, #d4af37); }
+    .theme-charcoal-btn { background: linear-gradient(135deg, #2c3e50, #2ecc71); }
+    .theme-green-btn { background: linear-gradient(135deg, #1e3a2f, #d4a373); }
+    .user-info {
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(8px);
+      padding: 0.5rem 1.2rem;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid rgba(212,175,55,0.3);
+    }
+    .user-info span { color: #d4af37; font-weight: 600; }
+    .logout-btn {
+      background: rgba(212,175,55,0.2);
+      border: 1px solid #d4af37;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      color: #d4af37;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .logout-btn:hover { background: #d4af37; color: #0a0c10; transform: translateY(-2px); }
+
+    /* Tabs - Elegant */
+    .dashboard-tabs {
+      display: flex;
+      gap: 0.5rem;
+      padding: 1rem 1.5rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(212,175,55,0.2);
+      background: rgba(0,0,0,0.2);
+    }
+    .tab-btn {
+      background: rgba(20, 25, 35, 0.8);
+      border: 1px solid rgba(212,175,55,0.3);
+      padding: 0.7rem 1.4rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: #c0c0d0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn i { color: #d4af37; }
+    .tab-btn:hover { transform: translateY(-2px); background: rgba(212,175,55,0.15); border-color: #d4af37; }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #d4af37, #b8960c);
+      color: #0a0c10;
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(212,175,55,0.3);
+    }
+    .tab-btn.active i { color: #0a0c10; }
+    .tab-content {
+      display: none;
+      padding: 2rem;
+      animation: fadeSlide 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .tab-content.active-tab { display: block; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: rgba(10, 15, 25, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(212,175,55,0.25);
+      transition: all 0.3s;
+      text-align: center;
+    }
+    .stat-card:hover { transform: translateY(-6px); border-color: #d4af37; box-shadow: 0 20px 30px -12px rgba(0,0,0,0.4); }
+    .stat-card i { font-size: 2.2rem; color: #d4af37; margin-bottom: 0.8rem; }
+    .stat-card h3 { font-size: 2rem; color: #ffffff; font-weight: 800; }
+    .stat-card p { color: #a0a0b0; font-weight: 500; }
+
+    .glass-card {
+      background: rgba(10, 15, 25, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      margin-bottom: 1.8rem;
+      border: 1px solid rgba(212,175,55,0.2);
+      transition: all 0.3s;
+    }
+    .glass-card:hover { border-color: rgba(212,175,55,0.4); }
+    .glass-card h3 { color: #d4af37; margin-bottom: 1.2rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    label { font-weight: 600; color: #c0c0d0; font-size: 0.85rem; }
+    input, select {
+      padding: 0.8rem 1rem;
+      border-radius: 1rem;
+      border: 1px solid rgba(212,175,55,0.3);
+      background: rgba(0,0,0,0.5);
+      color: #ffffff;
+      transition: 0.2s;
+    }
+    input:focus, select:focus { outline: none; border-color: #d4af37; box-shadow: 0 0 0 3px rgba(212,175,55,0.2); }
+    .btn-primary {
+      background: linear-gradient(135deg, #d4af37, #b8960c);
+      color: #0a0c10;
+      padding: 0.8rem 1.8rem;
+      border-radius: 50px;
+      border: none;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(212,175,55,0.3); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+    th {
+      background: rgba(212,175,55,0.15);
+      color: #d4af37;
+      padding: 1rem;
+      text-align: left;
+      font-weight: 700;
+    }
+    td {
+      padding: 0.9rem 1rem;
+      color: #e0e0e0;
+      border-bottom: 1px solid rgba(212,175,55,0.1);
+    }
+    .action-btn {
+      background: rgba(212,175,55,0.2);
+      border: none;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      color: #d4af37;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .action-btn:hover { background: #d4af37; color: #0a0c10; }
+    .message-pop {
+      padding: 0.8rem;
+      border-radius: 1rem;
+      margin-top: 1rem;
+      display: none;
+      text-align: center;
+      font-weight: 600;
+    }
+    .error { background: rgba(220, 53, 69, 0.2); color: #ff6b6b; border: 1px solid #dc3545; }
+    .success { background: rgba(40, 167, 69, 0.2); color: #6bff8b; border: 1px solid #28a745; }
+    footer {
+      text-align: center;
+      padding: 1.2rem;
+      font-size: 0.75rem;
+      color: #808090;
+      border-top: 1px solid rgba(212,175,55,0.2);
+    }
+    @media (max-width: 780px) {
+      .tab-btn span { display: none; }
+      .tab-btn i { font-size: 1.2rem; }
+      .header-title h1 { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div id="particlesContainer"></div>
+<div class="dashboard-container" id="mainApp">
+  <!-- LOGIN SECTION -->
+  <div id="authSection">
+    <div class="dashboard-header" style="justify-content: center;">
+      <div class="header-title" style="text-align: center;">
+        <h1><i class="fas fa-university"></i> KOFORIDUA TECHNICAL INSTITUTE</h1>
+        <p>Premium Management System • Excellence in Technical Education</p>
+      </div>
+    </div>
+    <div style="display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; padding: 2rem;">
+      <div class="glass-card" style="flex:1; min-width: 320px;">
+        <h3><i class="fas fa-key"></i> Secure Access</h3>
+        <form id="loginForm">
+          <div class="form-group"><label>Email / Username</label><input type="text" id="loginUsername" placeholder="admin@kti.edu"></div>
+          <div class="form-group"><label>Password</label><input type="password" id="loginPassword" placeholder="••••••"></div>
+          <button type="submit" class="btn-primary" style="width:100%"><i class="fas fa-arrow-right"></i> Login to Dashboard</button>
+          <p style="margin-top:1rem; font-size:0.75rem; color:#a0a0b0;">Demo: admin@kti.edu / admin123 | staff@kti.edu / staff123</p>
+        </form>
+        <div id="loginMsg" class="message-pop"></div>
+      </div>
+      <div class="glass-card" style="flex:1; min-width: 320px;">
+        <h3><i class="fas fa-user-plus"></i> Create Account</h3>
+        <form id="signupForm">
+          <div class="form-group"><label>Full Name</label><input id="signupName" placeholder="John Doe"></div>
+          <div class="form-group"><label>Email</label><input type="email" id="signupEmail" placeholder="user@kti.edu"></div>
+          <div class="form-group"><label>Role</label><select id="signupRole"><option>Staff</option><option>Administrator</option><option>Teacher</option></select></div>
+          <div class="form-group"><label>Password</label><input type="password" id="signupPassword" placeholder="min 6 chars"></div>
+          <button type="submit" class="btn-primary" style="width:100%"><i class="fas fa-check"></i> Register</button>
+        </form>
+        <div id="signupMsg" class="message-pop"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN DASHBOARD -->
+  <div id="dashboardSection" style="display: none;">
+    <div class="dashboard-header">
+      <div class="header-title">
+        <h1><i class="fas fa-crown"></i> KOFORIDUA TECHNICAL INSTITUTE</h1>
+        <p>Students • Tablets • Attendance • Fees • Library • Analytics</p>
+      </div>
+      <div style="display: flex; gap: 1rem; align-items: center;">
+        <div class="theme-selector">
+          <div class="theme-btn theme-navy-btn" onclick="setTheme('navy')" title="Classic Gold"></div>
+          <div class="theme-btn theme-charcoal-btn" onclick="setTheme('charcoal')" title="Mint Accent"></div>
+          <div class="theme-btn theme-green-btn" onclick="setTheme('green')" title="Natural Green"></div>
+        </div>
+        <div class="user-info"><i class="fas fa-user-shield"></i> <span id="currentUserRole"></span> <span id="currentUserName"></span> <button id="logoutMainBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Exit</button></div>
+      </div>
+    </div>
+    <div class="dashboard-tabs">
+      <button class="tab-btn active" data-tab="overviewTab"><i class="fas fa-chart-pie"></i> <span>Overview</span></button>
+      <button class="tab-btn" data-tab="studentTab"><i class="fas fa-user-graduate"></i> <span>Students</span></button>
+      <button class="tab-btn" data-tab="tabletRegTab"><i class="fas fa-tablet-alt"></i> <span>Tablets</span></button>
+      <button class="tab-btn" data-tab="attendanceTab"><i class="fas fa-calendar-check"></i> <span>Attendance</span></button>
+      <button class="tab-btn" data-tab="resultsTab"><i class="fas fa-chart-line"></i> <span>Results</span></button>
+      <button class="tab-btn" data-tab="feesTab"><i class="fas fa-coins"></i> <span>Fees</span></button>
+      <button class="tab-btn" data-tab="libraryTab"><i class="fas fa-book"></i> <span>Library</span></button>
+      <button class="tab-btn" data-tab="staffTab"><i class="fas fa-users"></i> <span>Staff</span></button>
+      <button class="tab-btn admin-only" data-tab="adminTab"><i class="fas fa-database"></i> <span>Admin</span></button>
+    </div>
+
+    <!-- Overview -->
+    <div id="overviewTab" class="tab-content active-tab">
+      <div class="stats-grid">
+        <div class="stat-card"><i class="fas fa-users"></i><h3 id="totalStudentsCount">0</h3><p>Total Students</p></div>
+        <div class="stat-card"><i class="fas fa-tablet-alt"></i><h3 id="totalDevicesCount">0</h3><p>Tablets Issued</p></div>
+        <div class="stat-card"><i class="fas fa-percent"></i><h3 id="avgAttendance">0%</h3><p>Avg Attendance</p></div>
+        <div class="stat-card"><i class="fas fa-coins"></i><h3 id="totalFeesCollected">GHS 0</h3><p>Fees Collected</p></div>
+        <div class="stat-card"><i class="fas fa-book"></i><h3 id="totalBooksIssued">0</h3><p>Books Issued</p></div>
+        <div class="stat-card"><i class="fas fa-chalkboard-user"></i><h3 id="totalStaffCount">0</h3><p>Staff Members</p></div>
+      </div>
+      <div class="glass-card"><h3><i class="fas fa-chart-line"></i> Attendance Trend (Last 7 Days)</h3><canvas id="attendanceChart" style="max-height: 280px;"></canvas></div>
+    </div>
+
+    <!-- Students -->
+    <div id="studentTab" class="tab-content"><div class="glass-card"><h3><i class="fas fa-user-plus"></i> Add New Student</h3><div class="form-grid"><div class="form-group"><label>Student ID</label><input id="stuId" placeholder="KTI/STU/2025/001"></div><div class="form-group"><label>Full Name</label><input id="stuName" placeholder="Kwame Asante"></div><div class="form-group"><label>Program</label><select id="stuProgram"><option>Mechanical Engineering</option><option>Electrical Engineering</option><option>Auto Body Repairs</option><option>Creative Art Technology</option><option>Computer Technology</option></select></div><div class="form-group"><label>Phone</label><input id="stuPhone" placeholder="+233 XX"></div></div><button id="addStudentBtn" class="btn-primary"><i class="fas fa-save"></i> Register Student</button><div id="studentMsg" class="message-pop"></div></div><div class="glass-card"><h3><i class="fas fa-list"></i> All Students</h3><table><thead><tr><th>ID</th><th>Name</th><th>Program</th><th>Phone</th><th>Action</th></tr></thead><tbody id="studentListBody"></tbody></table></div></div>
+
+    <!-- Tablets -->
+    <div id="tabletRegTab" class="tab-content"><div class="glass-card"><h3><i class="fas fa-microchip"></i> Register Tablet (IMEI + Serial)</h3><div class="form-grid"><div class="form-group"><label>Serial Number</label><input id="regSerial" placeholder="KTI-TAB-XXXX"></div><div class="form-group"><label>IMEI / MAC</label><input id="regImei" placeholder="Unique IMEI"></div><div class="form-group"><label>Model</label><input id="regModel" placeholder="Samsung Tab A8"></div><div class="form-group"><label>Assign to Student</label><select id="regStudentSelect"></select></div><div class="form-group"><label>Issue Date</label><input type="date" id="regIssueDate"></div></div><button id="submitDeviceBtn" class="btn-primary"><i class="fas fa-tablet-alt"></i> Register Tablet</button><div id="deviceMsg" class="message-pop"></div></div><div class="glass-card"><h3><i class="fas fa-database"></i> Tablet Registry</h3><table><thead><tr><th>Serial</th><th>IMEI</th><th>Student</th><th>Model</th><th>Date</th></tr></thead><tbody id="deviceFullBody"></tbody></table></div></div>
+
+    <!-- Attendance -->
+    <div id="attendanceTab" class="tab-content"><div class="glass-card"><h3><i class="fas fa-fingerprint"></i> Mark Student Attendance</h3><div class="form-grid"><div class="form-group"><label>Student</label><select id="attendanceStudentSelect"></select></div><div class="form-group"><label>Date</label><input type="date" id="attendanceDate"></div><div class="form-group"><label>Status</label><select id="attendanceStatus"><option>Present</option><option>Absent</option><option>Late</option></select></div></div><button id="markAttendanceBtn" class="btn-primary"><i class="fas fa-check-circle"></i> Mark Attendance</button><div id="attendanceMsg" class="message-pop"></div></div><div class="glass-card"><h3><i class="fas fa-history"></i> Recent Records</h3><table><thead><tr><th>Student</th><th>Date</th><th>Status</th></tr></thead><tbody id="attendanceLogBody"></tbody></table></div></div>
+
+    <!-- Results -->
+    <div id="resultsTab" class="tab-content"><div class="glass-card"><h3><i class="fas fa-plus-circle"></i> Add Result</h3><div class="form-grid"><div class="form-group"><label>Student ID</label><input id="resultStudentId"></div><div class="form-group"><label>Course</label><input id="resultCourse"></div><div class="form-group"><label>Grade</label><select id="resultGrade"><option>A</option><option>B+</option><option>B</option><option>C+</option><option>C</option><option>D</option><option>F</option></select></div><div class="form-group"><label>Credits</label><input type="number" id="resultCredits" value="3"></div></div><button id="addResultBtn" class="btn-primary">Add Result</button><div id="resultMsg" class="message-pop"></div></div><div class="glass-card"><h3><i class="fas fa-search"></i> View Results</h3><div class="form-group"><label>Student ID</label><input type="text" id="viewResultId" placeholder="Enter Student ID"><button id="viewResultBtn" class="btn-primary" style="margin-top:0.5rem;">Load Results</button></div><div id="resultsDisplay"><table><thead><tr><th>Course</th><th>Grade</th><th>Credits</th></tr></thead><tbody id="resultsTbody"></tbody></table></div></div></div>
+
+    <!-- Fees -->
+    <div id="feesTab" class="tab-content"><div class="glass-card"><h3><i class="fas fa-receipt"></i> Record Fee Payment</h3><div class="form-grid"><div class="form-group"><label>Student</label><select id="feeStudentSelect"></select></div><div class="form-group"><label>Amount (GHS)</label><input type="number" id="feeAmount"></div><div class="form-group"><label>Payment Date</label><input type="date" id="feeDate"></div></div><button id="recordFeeBtn" class="btn-primary"><i class="fas fa-coins"></i> Record Payment</button><div id="feeMsg" class="message-pop"></div></div><div class="glass-card"><h3>Payment History</h3><table><thead><tr><th>Student</th><th>Amount</th><th>Date</th></tr></thead><tbody id="feeHistoryBody"></tbody></table></div></div>
+
+    <!-- Library -->
+    <div id="libraryTab" class="tab-content"><div class="glass-card"><h3><i class="fas fa-book-open"></i> Issue Book</h3><div class="form-grid"><div class="form-group"><label>Student</label><select id="libStudentSelect"></select></div><div class="form-group"><label>Book Title</label><input id="libBook" placeholder="Book Name"></div><div class="form-group"><label>Issue Date</label><input type="date" id="libDate"></div></div><button id="issueBookBtn" class="btn-primary"><i class="fas fa-book"></i> Issue Book</button><div id="libMsg" class="message-pop"></div></div><div class="glass-card"><h3>Issued Books</h3><table><thead><tr><th>Student</th><th>Book</th><th>Date</th><th>Action</th></tr></thead><tbody id="libHistoryBody"></tbody></table></div></div>
+
+    <!-- Staff -->
+    <div id="staffTab" class="tab-content"><div class="glass-card"><h3><i class="fas fa-chalkboard-user"></i> Add Staff Member</h3><div class="form-grid"><div class="form-group"><label>Staff ID</label><input id="staffId" placeholder="KTI/STAFF/001"></div><div class="form-group"><label>Full Name</label><input id="staffName"></div><div class="form-group"><label>Department</label><input id="staffDept"></div><div class="form-group"><label>Role</label><input id="staffRole"></div></div><button id="addStaffBtn" class="btn-primary"><i class="fas fa-user-plus"></i> Add Staff</button><div id="staffMsg" class="message-pop"></div></div><div class="glass-card"><h3>Staff Directory</h3><table><thead><tr><th>ID</th><th>Name</th><th>Dept</th><th>Role</th><th>Action</th></tr></thead><tbody id="staffListBody"></tbody></table></div></div>
+
+    <!-- Admin -->
+    <div id="adminTab" class="tab-content"><div class="glass-card"><h3><i class="fas fa-database"></i> Database Administrator</h3><div class="form-grid"><div class="form-group"><button id="exportDataBtn" class="btn-primary"><i class="fas fa-download"></i> Export Backup</button></div><div class="form-group"><input type="file" id="importFile" accept=".json"><button id="importDataBtn" class="btn-primary"><i class="fas fa-upload"></i> Restore Backup</button></div></div><div id="adminMsg" class="message-pop"></div><hr style="border-color:rgba(212,175,55,0.2); margin:1rem 0"><h4>System Users</h4><table><thead><tr><th>Email</th><th>Role</th><th>Action</th></tr></thead><tbody id="userAccountsList"></tbody></table></div></div>
+  </div>
+  <footer><i class="fas fa-crown"></i> KOFORIDUA TECHNICAL INSTITUTE • Excellence in Technical Education • Powered by Innovation</footer>
+</div>
+
+<script>
+  // Particles
+  for(let i=0;i<60;i++){ let p = document.createElement('div'); p.classList.add('particle'); let s = Math.random()*5+2; p.style.width=s+'px'; p.style.height=s+'px'; p.style.left=Math.random()*100+'%'; p.style.animationDuration=Math.random()*12+8+'s'; p.style.animationDelay=Math.random()*10+'s'; p.style.background=`rgba(212, 175, 55, ${Math.random()*0.4+0.1})`; document.getElementById('particlesContainer').appendChild(p); }
+  function setTheme(theme) {
+    const root = document.querySelector('.dashboard-container');
+    if(theme === 'navy') { root.style.background = 'rgba(15, 20, 30, 0.75)'; root.style.borderColor = 'rgba(212, 175, 55, 0.3)'; }
+    else if(theme === 'charcoal') { root.style.background = 'rgba(30, 35, 45, 0.75)'; }
+    else if(theme === 'green') { root.style.background = 'rgba(25, 35, 30, 0.75)'; }
+    localStorage.setItem('kti_premium_theme', theme);
+  }
+  let users = JSON.parse(localStorage.getItem('kti_premium_users')) || [];
+  if(users.length===0){ users.push({ name:"Admin User", email:"admin@kti.edu", password:"admin123", role:"Administrator" }); users.push({ name:"Staff User", email:"staff@kti.edu", password:"staff123", role:"Staff" }); localStorage.setItem('kti_premium_users', JSON.stringify(users)); }
+  let students = JSON.parse(localStorage.getItem('kti_premium_students')) || [];
+  let devices = JSON.parse(localStorage.getItem('kti_premium_devices')) || [];
+  let attendance = JSON.parse(localStorage.getItem('kti_premium_attendance')) || [];
+  let fees = JSON.parse(localStorage.getItem('kti_premium_fees')) || [];
+  let library = JSON.parse(localStorage.getItem('kti_premium_library')) || [];
+  let staff = JSON.parse(localStorage.getItem('kti_premium_staff')) || [];
+  let resultsDB = JSON.parse(localStorage.getItem('kti_premium_results')) || {};
+  if(students.length===0) students.push({ id:"KTI/STU/2025/001", name:"Kwame Asante", program:"Mechanical Engineering", phone:"+233 24 123 4567" });
+  let currentUser = null;
+  function saveAll(){ localStorage.setItem('kti_premium_students',JSON.stringify(students)); localStorage.setItem('kti_premium_devices',JSON.stringify(devices)); localStorage.setItem('kti_premium_attendance',JSON.stringify(attendance)); localStorage.setItem('kti_premium_fees',JSON.stringify(fees)); localStorage.setItem('kti_premium_library',JSON.stringify(library)); localStorage.setItem('kti_premium_staff',JSON.stringify(staff)); localStorage.setItem('kti_premium_results',JSON.stringify(resultsDB)); }
+  function updateOverview(){
+    document.getElementById('totalStudentsCount').innerText = students.length;
+    document.getElementById('totalDevicesCount').innerText = devices.length;
+    const last30 = attendance.filter(a=>(new Date()-new Date(a.date))/86400000<=30);
+    const pres = last30.filter(a=>a.status==='Present'||a.status==='Late').length;
+    document.getElementById('avgAttendance').innerText = last30.length?((pres/last30.length)*100).toFixed(1)+'%':'0%';
+    document.getElementById('totalFeesCollected').innerText = `GHS ${fees.reduce((s,f)=>s+(f.amount||0),0)}`;
+    document.getElementById('totalBooksIssued').innerText = library.length;
+    document.getElementById('totalStaffCount').innerText = staff.length;
+    const days = []; for(let i=6;i>=0;i--){ let d=new Date(); d.setDate(d.getDate()-i); days.push(d.toISOString().slice(0,10)); }
+    const presData = days.map(d=>attendance.filter(a=>a.date===d && (a.status==='Present'||a.status==='Late')).length);
+    const absData = days.map(d=>attendance.filter(a=>a.date===d && a.status==='Absent').length);
+    if(window.attChart) window.attChart.destroy();
+    window.attChart = new Chart(document.getElementById('attendanceChart'), { type:'bar', data:{ labels:days, datasets:[{ label:'Present/Late', data:presData, backgroundColor:'#d4af37' },{ label:'Absent', data:absData, backgroundColor:'#e74c3c' }] }, options:{ responsive:true, maintainAspectRatio:true, plugins:{ legend:{ labels:{ color:'#c0c0d0' } } } } });
+  }
+  function renderStudents(){ document.getElementById('studentListBody').innerHTML = students.map(s=>`<td>${s.id}</td><td style="color:#fff;">${s.name}</td><td>${s.program}</td><td>${s.phone}</td><td><button class="action-btn" onclick="deleteStudent('${s.id}')">Delete</button></td>`).join('')||'<td colspan="5">No students</td>'; }
+  function renderDevices(){ document.getElementById('deviceFullBody').innerHTML = devices.map(d=>`<td style="color:#d4af37;">${d.serial}</td><td>${d.imei}</td><td>${d.studentName||'-'}</td><td>${d.model||'-'}</td><td>${d.issueDate||'-'}</td>`).join(''); }
+  function renderAttendanceLog(){ document.getElementById('attendanceLogBody').innerHTML = attendance.slice(-15).reverse().map(a=>`<td>${a.studentName}</td><td>${a.date}</td><td style="color:#d4af37;">${a.status}</td>`).join(''); }
+  function renderFees(){ document.getElementById('feeHistoryBody').innerHTML = fees.slice(-15).reverse().map(f=>`<td>${f.student}</td><td style="color:#d4af37;">GHS ${f.amount}</td><td>${f.date}</td>`).join(''); }
+  function renderLibrary(){ document.getElementById('libHistoryBody').innerHTML = library.map((l,idx)=>`<td>${l.student}</td><td>${l.book}</td><td>${l.date}</td><td><button class="action-btn" onclick="returnBook(${idx})">Return</button></td>`).join(''); }
+  function renderStaff(){ document.getElementById('staffListBody').innerHTML = staff.map(s=>`<td>${s.id}</td><td style="color:#fff;">${s.name}</td><td>${s.dept}</td><td>${s.role}</td><td><button class="action-btn" onclick="deleteStaff('${s.id}')">Delete</button></td>`).join('')||'<td colspan="5">No staff</td>'; }
+  function renderUserAccounts(){ document.getElementById('userAccountsList').innerHTML = users.map(u=>`<td>${u.email}</td><td>${u.role}</td><td><button class="action-btn" onclick="deleteUser('${u.email}')">Delete</button></td>`).join(''); }
+  function populateDropdowns(){ let opts = students.map(s=>`<option value="${s.name}">${s.name} (${s.id})</option>`).join(''); document.getElementById('regStudentSelect').innerHTML = '<option value="">-- Assign to Student --</option>'+opts; document.getElementById('attendanceStudentSelect').innerHTML = '<option value="">Select Student</option>'+opts; document.getElementById('feeStudentSelect').innerHTML = '<option value="">Select Student</option>'+opts; document.getElementById('libStudentSelect').innerHTML = '<option value="">Select Student</option>'+opts; }
+  window.deleteStudent = (id)=>{ students=students.filter(s=>s.id!==id); saveAll(); renderStudents(); updateOverview(); populateDropdowns(); showMsg('studentMsg','Student deleted','success'); };
+  window.deleteStaff = (id)=>{ staff=staff.filter(s=>s.id!==id); saveAll(); renderStaff(); updateOverview(); showMsg('staffMsg','Staff deleted','success'); };
+  window.deleteUser = (email)=>{ if(email===currentUser?.email) return alert("Cannot delete yourself"); users=users.filter(u=>u.email!==email); localStorage.setItem('kti_premium_users',JSON.stringify(users)); renderUserAccounts(); showMsg('adminMsg','User deleted','success'); };
+  window.returnBook = (idx)=>{ library.splice(idx,1); saveAll(); renderLibrary(); updateOverview(); showMsg('libMsg','Book returned','success'); };
+  function showMsg(id, txt, type){ let el = document.getElementById(id); if(el){ el.textContent=txt; el.style.display='block'; el.className=`message-pop ${type}`; setTimeout(()=>el.style.display='none',3000); } }
+  document.getElementById('addStudentBtn').onclick=()=>{ let id=document.getElementById('stuId').value.trim(), name=document.getElementById('stuName').value.trim(), program=document.getElementById('stuProgram').value, phone=document.getElementById('stuPhone').value; if(!id||!name) return showMsg('studentMsg','ID & Name required','error'); students.push({id,name,program,phone}); saveAll(); renderStudents(); updateOverview(); populateDropdowns(); showMsg('studentMsg','Student added','success'); };
+  document.getElementById('submitDeviceBtn').onclick=()=>{ let serial=document.getElementById('regSerial').value.trim(), imei=document.getElementById('regImei').value.trim(), studentName=document.getElementById('regStudentSelect').value, model=document.getElementById('regModel').value, issueDate=document.getElementById('regIssueDate').value||new Date().toISOString().slice(0,10); if(!serial||!imei) return showMsg('deviceMsg','Serial & IMEI required','error'); devices.push({serial,imei,studentName,model,issueDate}); saveAll(); renderDevices(); updateOverview(); showMsg('deviceMsg','Tablet registered','success'); };
+  document.getElementById('markAttendanceBtn').onclick=()=>{ let student=document.getElementById('attendanceStudentSelect').value, date=document.getElementById('attendanceDate').value||new Date().toISOString().slice(0,10), status=document.getElementById('attendanceStatus').value; if(!student) return showMsg('attendanceMsg','Select student','error'); attendance.push({studentName:student,date,status}); saveAll(); renderAttendanceLog(); updateOverview(); showMsg('attendanceMsg','Marked','success'); };
+  document.getElementById('addResultBtn').onclick=()=>{ let sid=document.getElementById('resultStudentId').value.trim(), course=document.getElementById('resultCourse').value.trim(), grade=document.getElementById('resultGrade').value, credits=parseInt(document.getElementById('resultCredits').value); if(!sid||!course) return showMsg('resultMsg','Required','error'); if(!resultsDB[sid]) resultsDB[sid]=[]; resultsDB[sid].push({course,grade,credits}); saveAll(); showMsg('resultMsg','Result added','success'); };
+  document.getElementById('viewResultBtn').onclick=()=>{ let sid=document.getElementById('viewResultId').value.trim(); let res=resultsDB[sid]||[]; document.getElementById('resultsTbody').innerHTML=res.map(r=>`<td style="color:#fff;">${r.course}</td><td style="color:#d4af37;">${r.grade}</td><td>${r.credits}</td>`).join('')||'<td colspan="3">No results</td>'; };
+  document.getElementById('recordFeeBtn').onclick=()=>{ let student=document.getElementById('feeStudentSelect').value, amount=parseFloat(document.getElementById('feeAmount').value), date=document.getElementById('feeDate').value||new Date().toISOString().slice(0,10); if(!student||isNaN(amount)) return showMsg('feeMsg','Invalid','error'); fees.push({student,amount,date}); saveAll(); renderFees(); updateOverview(); showMsg('feeMsg','Payment recorded','success'); };
+  document.getElementById('issueBookBtn').onclick=()=>{ let student=document.getElementById('libStudentSelect').value, book=document.getElementById('libBook').value.trim(), date=document.getElementById('libDate').value||new Date().toISOString().slice(0,10); if(!student||!book) return showMsg('libMsg','Required','error'); library.push({student,book,date}); saveAll(); renderLibrary(); updateOverview(); showMsg('libMsg','Book issued','success'); };
+  document.getElementById('addStaffBtn').onclick=()=>{ let id=document.getElementById('staffId').value.trim(), name=document.getElementById('staffName').value.trim(), dept=document.getElementById('staffDept').value, role=document.getElementById('staffRole').value; if(!id||!name) return showMsg('staffMsg','ID & Name required','error'); staff.push({id,name,dept,role}); saveAll(); renderStaff(); updateOverview(); showMsg('staffMsg','Staff added','success'); };
+  document.getElementById('exportDataBtn').onclick=()=>{ let data={users,students,devices,attendance,fees,library,staff,resultsDB}; let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='kti_premium_backup.json'; a.click(); showMsg('adminMsg','Backup exported','success'); };
+  document.getElementById('importDataBtn').onclick=()=>{ let file=document.getElementById('importFile').files[0]; if(!file) return showMsg('adminMsg','Select file','error'); let reader=new FileReader(); reader.onload=(e)=>{ let imp=JSON.parse(e.target.result); if(imp.users) users=imp.users; if(imp.students) students=imp.students; if(imp.devices) devices=imp.devices; if(imp.attendance) attendance=imp.attendance; if(imp.fees) fees=imp.fees; if(imp.library) library=imp.library; if(imp.staff) staff=imp.staff; if(imp.resultsDB) resultsDB=imp.resultsDB; localStorage.setItem('kti_premium_users',JSON.stringify(users)); saveAll(); refreshAllUI(); showMsg('adminMsg','Restore successful','success'); }; reader.readAsText(file); };
+  function refreshAllUI(){ renderStudents(); renderDevices(); renderAttendanceLog(); renderFees(); renderLibrary(); renderStaff(); renderUserAccounts(); populateDropdowns(); updateOverview(); }
+  document.getElementById('loginForm').addEventListener('submit', (e)=>{ e.preventDefault(); const email=document.getElementById('loginUsername').value.trim(); const pwd=document.getElementById('loginPassword').value.trim(); const user=users.find(u=>u.email===email && u.password===pwd); if(!user) return showMsg('loginMsg','Invalid credentials','error'); currentUser=user; localStorage.setItem('kti_premium_session',JSON.stringify({email:currentUser.email,role:currentUser.role,name:currentUser.name})); document.getElementById('authSection').style.display='none'; document.getElementById('dashboardSection').style.display='block'; document.getElementById('currentUserRole').innerText=currentUser.role; document.getElementById('currentUserName').innerText=currentUser.name; const adminBtn=document.querySelector('[data-tab="adminTab"]'); if(currentUser.role==='Administrator') adminBtn.style.display='inline-flex'; else adminBtn.style.display='none'; refreshAllUI(); });
+  document.getElementById('signupForm').addEventListener('submit', (e)=>{ e.preventDefault(); const name=document.getElementById('signupName').value.trim(); const email=document.getElementById('signupEmail').value.trim(); const role=document.getElementById('signupRole').value; const pwd=document.getElementById('signupPassword').value.trim(); if(!name||!email||!pwd) return showMsg('signupMsg','All fields required','error'); if(users.find(u=>u.email===email)) return showMsg('signupMsg','Email exists','error'); users.push({name,email,password:pwd,role}); localStorage.setItem('kti_premium_users',JSON.stringify(users)); showMsg('signupMsg','Account created! Please login.','success'); });
+  document.getElementById('logoutMainBtn').addEventListener('click',()=>{ currentUser=null; localStorage.removeItem('kti_premium_session'); document.getElementById('authSection').style.display='block'; document.getElementById('dashboardSection').style.display='none'; });
+  document.querySelectorAll('.tab-btn').forEach(btn=>{ btn.addEventListener('click',()=>{ document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active-tab')); document.getElementById(btn.getAttribute('data-tab')).classList.add('active-tab'); if(btn.getAttribute('data-tab')==='studentTab') renderStudents(); if(btn.getAttribute('data-tab')==='tabletRegTab') renderDevices(); if(btn.getAttribute('data-tab')==='attendanceTab') renderAttendanceLog(); if(btn.getAttribute('data-tab')==='feesTab') renderFees(); if(btn.getAttribute('data-tab')==='libraryTab') renderLibrary(); if(btn.getAttribute('data-tab')==='staffTab') renderStaff(); if(btn.getAttribute('data-tab')==='adminTab' && currentUser?.role==='Administrator') renderUserAccounts(); }); });
+  document.getElementById('attendanceDate').valueAsDate = new Date(); document.getElementById('regIssueDate').valueAsDate = new Date(); document.getElementById('libDate').valueAsDate = new Date(); document.getElementById('feeDate').valueAsDate = new Date();
+  const session=localStorage.getItem('kti_premium_session'); if(session){ let s=JSON.parse(session); let found=users.find(u=>u.email===s.email); if(found){ currentUser=found; document.getElementById('authSection').style.display='none'; document.getElementById('dashboardSection').style.display='block'; document.getElementById('currentUserRole').innerText=currentUser.role; document.getElementById('currentUserName').innerText=currentUser.name; refreshAllUI(); if(currentUser.role==='Administrator') document.querySelector('[data-tab="adminTab"]').style.display='inline-flex'; else document.querySelector('[data-tab="adminTab"]').style.display='none'; } }
+  saveAll(); refreshAllUI();
+</script>
+</body>
+</html>
